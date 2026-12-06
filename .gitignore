@@ -1,0 +1,13 @@
+build/
+*.apk
+*.dex
+*.flata
+libs/
+payload/
+assets/bg.jpg
+assets/donate.png
+.gradle/
+local.properties
+*.keystore
+*.pk8
+*.pem

@@ -6,6 +6,8 @@ Assassin's Creed IV: Black Flag — a community launcher for the Android port of
 Nintendo Switch build (nx2native / DroidPlay host).
 
 > 这是一个「启动器 + 运行时装配」工具，**不含任何游戏数据**。
+
+[English](README.en.md) · [Русский](README.ru.md)
 > This repo contains **no game assets**. You must own the game and dump your own copy.
 
 ---

@@ -6,7 +6,7 @@ A community launcher for the Android port of **Assassin's Creed IV: Black Flag**
 > This repository contains **no game assets and no engine binaries**.
 > You must own the game and provide your own dump.
 
-[中文说明](README.md)
+[中文说明](README.md) · [Русский](README.ru.md)
 
 ## Features
 

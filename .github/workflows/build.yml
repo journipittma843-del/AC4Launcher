@@ -1,0 +1,46 @@
+name: Build launcher APK
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install build-tools
+        run: sdkmanager "build-tools;34.0.0" "platforms;android-34"
+
+      - name: Build (launcher only, no engine libs)
+        run: |
+          export ANDROID_HOME=$ANDROID_SDK_ROOT
+          export ANDROID_JAR=$ANDROID_SDK_ROOT/platforms/android-34/android.jar
+          export PATH=$ANDROID_SDK_ROOT/build-tools/34.0.0:$PATH
+          bash build.sh
+
+      - name: Sign with debug key
+        run: |
+          export PATH=$ANDROID_SDK_ROOT/build-tools/34.0.0:$PATH
+          apksigner sign --ks ~/.android/debug.keystore \
+            --ks-pass pass:android --key-pass pass:android \
+            --out AC4-launcher-unsigned-engine.apk build/unsigned.apk \
+            || cp build/unsigned.apk AC4-launcher-unsigned-engine.apk
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ac4-launcher
+          path: AC4-launcher-unsigned-engine.apk
+          if-no-files-found: warn
